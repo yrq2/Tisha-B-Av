@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>קינות ותפילות תשעה באב - מהדורת דסקטופ</title>
+    <!-- גופנים: פרנק-רוהל לכותרות (הכתב המסורתי של הדפוס העברי), נוטו-סריף-עברי לגוף הגמרא, נוטו-רש"י לכתב פירוש רש"י ותוספות -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;600;700&family=Noto+Serif+Hebrew:wght@400;500;600&family=Noto+Rashi+Hebrew:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- שימוש ב-Tailwind CSS לפריסה מהירה -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // סולם "אפר" חם - אפר קריר, פיח ואבן ירושלמית בדמדומים - במקום אפור-כחול גנרי
+                        slate: {
+                            50:  '#f7f0e0',
+                            100: '#ede0c9',
+                            200: '#dcccb3',
+                            300: '#c4b195',
+                            400: '#a3907a',
+                            500: '#8a7a66',
+                            600: '#5f5142',
+                            700: '#423830',
+                            750: '#362d26',
+                            800: '#2a231d',
+                            850: '#1e1815',
+                            900: '#150f0c',
+                            950: '#0a0706',
+                        },
+                        accent: {
+                            gold: '#cf9a4a',        // זהב-חרס - אור הנר הבודד שדולק לאורך הלילה
+                            goldHover: '#a97a37',
+                            wine: '#9c3f46',         // יין-דם כהה - צבע האבל והקריעה
+                            wineDeep: '#6e2c31',
+                            wineSoft: '#c98388',
+                            parchment: '#f1e4c8',
+                            parchmentText: '#2b2014'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Assistant', 'system-ui', 'sans-serif'],
+                        serif: ['Noto Serif Hebrew', 'Frank Ruhl Libre', 'Georgia', 'serif'],
+                        display: ['Frank Ruhl Libre', 'Georgia', 'serif'],
+                        rashi: ['Noto Rashi Hebrew', 'Frank Ruhl Libre', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* רקע האפליקציה - אפר חם במקום שחור דיגיטלי קר */
+        body {
+            background-color: #0a0706;
+            color: #ecdcc0;
+            font-family: 'Assistant', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+        .app-bg {
+            background-image:
+                radial-gradient(ellipse at 50% -10%, rgba(156, 63, 70, 0.10), transparent 45%),
+                linear-gradient(to bottom, rgba(10, 7, 6, 0.97), rgba(21, 15, 12, 0.93)),
+                url('תמונות/רקע.PNG');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+        /* טקסטורת פיח עדינה על פני כל האפליקציה - תחושת עומק ואווירה, בלי להסיח את הדעת */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            pointer-events: none;
+            opacity: 0.06;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>");
+        }
+        .scrollable {
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #423830 #0a0706;
+        }
+        .scrollable::-webkit-scrollbar {
+            width: 5px;
+        }
+        .scrollable::-webkit-scrollbar-track {
+            background: #0a0706;
+        }
+        .scrollable::-webkit-scrollbar-thumb {
+            background: #423830;
+            border-radius: 3px;
+        }
+        /* מחלקות ייעודיות לעיצוב הדיבור המתחיל ברש"י ובתוספות */
+        .dibbur-hamatchil {
+            color: #cf9a4a;
+            font-weight: 700;
+            margin-left: 6px;
+            display: inline;
+        }
+        /* כתב-יד רש"י המסורתי - כפי שמודפס בכל מהדורות הש"ס - עבור פירוש רש"י ותוספות */
+        #rashi-section p,
+        #tosafot-section p {
+            font-family: 'Noto Rashi Hebrew', 'Frank Ruhl Libre', serif;
+        }
+        .theme-parchment {
+            background-color: #f1e4c8 !important;
+            color: #2b2014 !important;
+        }
+        .theme-night {
+            background-color: #050403 !important;
+            color: #8c7c68 !important;
+        }
+
+        /* --- אלמנט חתימה: נר יחיד הדולק לאורך ליל הקינות --- */
+        @keyframes emberBreathe {
+            0%, 100% { opacity: 0.75; filter: brightness(0.95) drop-shadow(0 0 2px rgba(207,154,74,0.25)); }
+            50%      { opacity: 1;    filter: brightness(1.25) drop-shadow(0 0 8px rgba(207,154,74,0.55)); }
+        }
+        .ember-flicker { animation: emberBreathe 4.2s ease-in-out infinite; }
+        .ember-flicker-slow { animation: emberBreathe 6.5s ease-in-out infinite; }
+
+        /* זוהר רך כשל אור נר, מאחורי הלוגו ואייקוני המפתח */
+        .glow-wrap { position: relative; }
+        .glow-wrap::after {
+            content: "";
+            position: absolute;
+            inset: -30%;
+            background: radial-gradient(circle, rgba(207,154,74,0.35), transparent 70%);
+            z-index: -1;
+            border-radius: 999px;
+        }
+
+        /* פס ההתקדמות בקריאה - גחלת זוהרת הנעה לאורך הדף */
+        #scroll-progress {
+            background: linear-gradient(90deg, #6e2c31, #cf9a4a);
+            box-shadow: 0 0 6px rgba(207, 154, 74, 0.5);
+        }
+
+        /* פס "קריעה" - הפרדה עדינה בהשראת מנהג קריעת הבגד באבלות */
+        .kriah-divider {
+            height: 8px;
+            background-image:
+                linear-gradient(135deg, rgba(156,63,70,0.45) 25%, transparent 25.5%),
+                linear-gradient(225deg, rgba(156,63,70,0.45) 25%, transparent 25.5%);
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+            background-position: top center;
+            opacity: 0.65;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen app-bg">
+
+    <!-- פס התקדמות קריאה דק בראש העמוד (Reading Progress Bar) -->
+    <div id="scroll-progress" class="fixed top-0 right-0 h-1 z-50 transition-all duration-75" style="width: 0%"></div>
+
+    <!-- מסך ייבוא וסנכרון קבצים אופליין -->
+    <div id="setup-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-sm p-6 hidden">
+        <div class="relative max-w-md w-full p-8 pt-9 rounded-2xl bg-slate-900 border border-slate-700/30 text-center space-y-6 shadow-2xl overflow-hidden">
+            <div class="absolute top-0 right-0 left-0 h-[3px] bg-gradient-to-l from-accent-wineDeep via-accent-gold to-accent-wineDeep"></div>
+            <div class="flex justify-center glow-wrap ember-flicker" id="setup-icon-container">
+                <!-- יאוכלס באייקון ה-SVG של הספר -->
+            </div>
+            <h2 class="text-lg font-display font-bold text-accent-gold tracking-wide">הגדרת ספריית תשעה באב במחשב</h2>
+            <p class="text-xs text-slate-400 leading-relaxed">
+                שלום, כדי לאפשר לאתר לפעול בצורה מושלמת באופליין מלא, אנא טען פעם אחת את תיקיית <code class="text-slate-200">קבצים לאפליקציה</code> מהמחשב שלך.
+                ניתן להוריד מפה- https://did.li/Bb3gT
+            </p>
+
+            <div>
+                <label class="inline-flex items-center gap-2 bg-accent-gold hover:bg-accent-goldHover text-slate-950 font-bold px-5 py-2.5 rounded-lg cursor-pointer transition-all duration-150 text-xs shadow-lg">
+                    <span>📂 בחר תיקיית 'קבצים לאפליקציה'</span>
+                    <input type="file" id="folder-picker" webkitdirectory directory multiple class="hidden" onchange="importAppFolder(event)" />
+                </label>
+            </div>
+            
+            <div id="import-progress-container" class="hidden space-y-2">
+                <div class="w-full bg-slate-950 rounded-full h-1 overflow-hidden">
+                    <div id="import-progress-bar" class="bg-accent-gold h-full w-0 transition-all duration-150"></div>
+                </div>
+                <p id="import-status-text" class="text-[9px] text-slate-500">קורא קבצים ומסנכרן דפי תלמוד...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ממשק האפליקציה הראשי -->
+    <div id="app-interface" class="flex flex-col flex-1 h-screen overflow-hidden">
+        
+        <!-- סרגל עליון עם אפקט טשטוש -->
+        <header class="h-16 bg-slate-950/90 backdrop-blur px-6 flex items-center justify-between z-10 relative">
+            <div class="flex items-center gap-4">
+                <div class="glow-wrap ember-flicker-slow">
+                    <img id="header-logo" src="תמונות/אייקון.png" alt="לוגו" class="h-10 w-auto object-contain rounded" onerror="this.src='https://images.unsplash.com/photo-1544816155-12df9643f363?w=50&auto=format&fit=crop'; this.classList.add('opacity-40')" />
+                </div>
+                <div>
+                    <h1 class="text-base font-display font-bold text-accent-gold tracking-wide">קינות ותפילות תשעה באב</h1>
+                </div>
+            </div>
+
+            <!-- באנר זמנים (Zmanim) -->
+            <div class="flex items-center gap-5 bg-slate-900/40 border border-slate-800 px-5 py-1.5 rounded-lg">
+                <div class="flex items-center gap-2">
+                    <span id="header-clock-icon"></span>
+                    <span class="text-[10px] font-bold text-accent-gold">זמני היום:</span>
+                    <select id="zman-city" onchange="changeZmanimCity(this.value)" class="bg-black border border-slate-800 text-[10px] rounded px-1 py-0.5 outline-none text-slate-400">
+                        <option value="jerusalem">ירושלים</option>
+                        <option value="telaviv">תל אביב</option>
+                        <option value="haifa">חיפה</option>
+                    </select>
+                </div>
+                <div class="flex gap-5 text-center" id="zmanim-values">
+                    <!-- יוזן דינמית -->
+                </div>
+            </div>
+
+            <!-- חיפוש גלובלי -->
+            <div class="w-64 relative">
+                <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="חיפוש מהיר בכל התכנים..." 
+                       class="w-full bg-slate-900 text-[10px] text-slate-100 placeholder-slate-500 rounded-lg border border-slate-800 py-1.5 px-3 pl-8 text-right outline-none focus:border-accent-gold transition-colors" />
+                <span class="absolute left-3 top-2 text-slate-500 text-xs" id="header-search-icon"></span>
+            </div>
+        </header>
+        <div class="kriah-divider"></div>
+
+        <!-- אזור העבודה המפוצל -->
+        <div class="flex flex-1 overflow-hidden">
+            
+            <!-- פנל ימני: ניווט -->
+            <aside class="w-80 bg-slate-950/95 border-l border-slate-800 flex flex-col overflow-hidden">
+                <div class="flex border-b border-slate-850 text-[10px] bg-black/20">
+                    <button onclick="setSidebarTab('library')" id="btn-tab-library" class="flex-1 py-3 text-center font-bold border-b-2 border-accent-gold text-accent-gold">ספרייה</button>
+                    <button onclick="setSidebarTab('bookmarks')" id="btn-tab-bookmarks" class="flex-1 py-3 text-center font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-300">מועדפים</button>
+                    <button onclick="setSidebarTab('settings')" id="btn-tab-settings" class="flex-1 py-3 text-center font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-300">הגדרות</button>
+                </div>
+
+                <div id="sidebar-container" class="flex-1 scrollable p-4">
+                    <!-- תוכן נטען פה דינמית -->
+                </div>
+            </aside>
+
+            <!-- פנל שמאלי: קורא הספרים והעבודה המרכזית -->
+            <main class="flex-1 bg-black/10 flex flex-col overflow-hidden relative" id="reader-workspace">
+                <!-- דשבורד או קורא פעיל ייטענו פה -->
+            </main>
+        </div>
+    </div>
+
+    <!-- מפת אייקוני ה-SVG של האפליקציה -->
+    <script>
+        const ICONS = {
+            gemara: `<svg class="w-4 h-4 text-accent-gold inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>`,
+            file: `<svg class="w-3.5 h-3.5 text-slate-400 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>`,
+            star: `<svg class="w-3.5 h-3.5 text-accent-gold inline ml-1" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" /></svg>`,
+            starEmpty: `<svg class="w-3.5 h-3.5 text-slate-400 inline ml-1 hover:text-accent-gold transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>`,
+            clock: `<svg class="w-3.5 h-3.5 text-accent-gold inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
+            gear: `<svg class="w-4 h-4 text-slate-400 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`,
+            chevron: `<svg class="w-3 h-3 text-slate-500 inline ml-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>`,
+            search: `<svg class="w-3.5 h-3.5 text-slate-500 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>`,
+            setupBook: `<svg class="w-10 h-10 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>`
+        };
+    </script>
+
+    <script>
+        const DB_NAME = 'TishaBAvDesktopDB_v4';
+        const DB_VERSION = 1;
+        let dbInstance = null;
+
+        const ZMANIM_DATA = {
+            jerusalem: { fast_start: "19:38", midday: "12:44", fast_end: "20:18" },
+            telaviv: { fast_start: "19:40", midday: "12:46", fast_end: "20:20" },
+            haifa: { fast_start: "19:41", midday: "12:45", fast_end: "20:21" }
+        };
+
+        const CATEGORIES_MAPPING = [
+            { id: 'תלמוד ירושלמי', title: 'תלמוד ירושלמי', subtitle: 'סוגיות חורבן בתלמוד ירושלמי...' },
+            { id: 'קינות', title: 'קינות', subtitle: 'קינות לליל ויום תשעה באב...' },
+            { id: 'מזמורי תהילים', title: 'מזמורי תהילים', subtitle: 'מזמורי גלות ונחמה' },
+            { id: 'מדרש איכה רבה', title: 'מדרש איכה רבה', subtitle: 'מדרש על מגילת איכה' },
+            { id: 'תענית - י״ז בתמוז ותשעה באב', title: 'תענית - י״ז בתמוז ותשעה באב', subtitle: 'הלכות הצום וזמני התענית...' },
+            { id: 'כללי', title: 'כללי', subtitle: 'מגוון פרקי חורבן וגלות' }
+        ];
+
+        let appState = {
+            loaded: false,
+            activeTab: 'library',
+            currentCity: 'jerusalem',
+            searchQuery: '',
+            bookmarks: JSON.parse(localStorage.getItem('tb_desktop_bookmarks_v4')) || [],
+            activeItem: null, 
+            
+            fontSize: 18,
+            theme: 'dark',
+            layoutMode: 'split', 
+            
+            library: {
+                gemara: {}, 
+                other: {}  
+            },
+            bgImage: '',
+            logoImage: ''
+        };
+
+        window.onload = async function() {
+            // החלת Favicon תואם מהקובץ המקומי
+            setFavicon();
+            
+            // הזנת אייקונים סטטיים בראש העמוד
+            document.getElementById('header-clock-icon').innerHTML = ICONS.clock;
+            document.getElementById('header-search-icon').innerHTML = ICONS.search;
+            document.getElementById('setup-icon-container').innerHTML = ICONS.setupBook;
+
+            try {
+                await initIndexedDB();
+                
+                // 1. ננסה לבצע טעינה אוטומטית במידה והאתר הועלה לשרת אינטרנט
+                const serverLoaded = await tryAutoLoadFromServer();
+                if (serverLoaded) return;
+
+                // 2. במידה ואינו בשרת, נבדוק בזיכרון המטמון המקומי אופליין
+                const cachedLibrary = await loadLibraryFromCache();
+                if (cachedLibrary) {
+                    appState.library = cachedLibrary.library || appState.library;
+                    appState.bgImage = cachedLibrary.bgImage || '';
+                    appState.logoImage = cachedLibrary.logoImage || '';
+                    appState.loaded = true;
+                    
+                    applyCustomAssets();
+                    showMainApp();
+                } else {
+                    document.getElementById('setup-screen').classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error("שגיאה באתחול האפליקציה:", err);
+                document.getElementById('setup-screen').classList.remove('hidden');
+            }
+        };
+
+        // מנגנון הגדרת Favicon דינמי מהקובץ המקומי
+        function setFavicon() {
+            let link = document.querySelector("link[rel~='icon']");
+            if (!link) {
+                link = document.createElement('link');
+                link.rel = 'icon';
+                document.getElementsByTagName('head')[0].appendChild(link);
+            }
+            link.href = 'תמונות/אייקון.png';
+        }
+
+        // ניסיון טעינה אוטומטית של קובץ content.json מהשרת
+        async function tryAutoLoadFromServer() {
+            try {
+                const response = await fetch('content.json');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data && (data.library || data.categories)) {
+                        appState.library = data.library || data;
+                        if (data.bgImage) appState.bgImage = data.bgImage;
+                        if (data.logoImage) appState.logoImage = data.logoImage;
+                        appState.loaded = true;
+                        applyCustomAssets();
+                        showMainApp();
+                        return true;
+                    }
+                }
+            } catch (e) {
+                console.log("לא נמצא קובץ נתונים אוטומטי בשרת, עובר למצב מטמון/אופליין.");
+            }
+            return false;
+        }
+
+        function initIndexedDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains('cache')) {
+                        db.createObjectStore('cache');
+                    }
+                };
+                request.onsuccess = (e) => {
+                    dbInstance = e.target.result;
+                    resolve();
+                };
+                request.onerror = (e) => reject(e);
+            });
+        }
+
+        function loadLibraryFromCache() {
+            return new Promise((resolve) => {
+                const transaction = dbInstance.transaction(['cache'], 'readonly');
+                const store = transaction.objectStore('cache');
+                const request = store.get('app_data');
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => resolve(null);
+            });
+        }
+
+        function saveLibraryToCache(data) {
+            return new Promise((resolve, reject) => {
+                const transaction = dbInstance.transaction(['cache'], 'readwrite');
+                const store = transaction.objectStore('cache');
+                const request = store.put(data, 'app_data');
+                request.onsuccess = () => resolve();
+                request.onerror = (e) => reject(e);
+            });
+        }
+
+        function applyCustomAssets() {
+            if (appState.bgImage) {
+                const bgUrl = appState.bgImage.startsWith('data:') ? appState.bgImage : encodeURI(appState.bgImage);
+                document.body.style.backgroundImage = `radial-gradient(ellipse at 50% -10%, rgba(156, 63, 70, 0.10), transparent 45%), linear-gradient(to bottom, rgba(10, 7, 6, 0.97), rgba(21, 15, 12, 0.93)), url('${bgUrl}')`;
+            }
+            if (appState.logoImage) {
+                const logoUrl = appState.logoImage.startsWith('data:') ? appState.logoImage : encodeURI(appState.logoImage);
+                document.getElementById('header-logo').src = logoUrl;
+            }
+        }
+
+        function showMainApp() {
+            document.getElementById('setup-screen').classList.add('hidden');
+            updateZmanimUI();
+            setSidebarTab('library');
+            renderDashboard();
+        }
+
+        function changeZmanimCity(city) {
+            appState.currentCity = city;
+            updateZmanimUI();
+        }
+
+        function updateZmanimUI() {
+            const zman = ZMANIM_DATA[appState.currentCity];
+            const container = document.getElementById('zmanim-values');
+            container.innerHTML = `
+                <div><span class="text-slate-500 text-[9px] block">חצות</span> <strong class="text-slate-200 font-mono text-xs">${zman.midday}</strong></div>
+                <div class="border-r border-slate-900 pr-4"><span class="text-slate-500 text-[9px] block">שקיעה</span> <strong class="text-accent-wineSoft font-mono text-xs">${zman.fast_start}</strong></div>
+                <div class="border-r border-slate-900 pr-4"><span class="text-slate-500 text-[9px] block">צאת הצום</span> <strong class="text-accent-gold font-mono text-xs">${zman.fast_end}</strong></div>
+            `;
+        }
+
+        function setSidebarTab(tab) {
+            appState.activeTab = tab;
+            const tabs = ['library', 'bookmarks', 'settings'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`btn-tab-${t}`);
+                if (t === tab) {
+                    btn.classList.add('text-accent-gold', 'border-accent-gold');
+                    btn.classList.remove('text-slate-500', 'border-transparent');
+                } else {
+                    btn.classList.remove('text-accent-gold', 'border-accent-gold');
+                    btn.classList.add('text-slate-500', 'border-transparent');
+                }
+            });
+            renderSidebar();
+        }
+
+        function renderSidebar() {
+            const container = document.getElementById('sidebar-container');
+            if (appState.searchQuery.trim() !== '') {
+                renderSearchResults(container);
+                return;
+            }
+            if (appState.activeTab === 'library') {
+                renderLibraryTree(container);
+            } else if (appState.activeTab === 'bookmarks') {
+                renderBookmarksList(container);
+            } else if (appState.activeTab === 'settings') {
+                renderSettingsPanel(container);
+            }
+        }
+
+        function renderLibraryTree(container) {
+            let html = `<div class="space-y-3">`;
+
+            if (Object.keys(appState.library.gemara).length > 0) {
+                html += `
+                    <div class="space-y-1">
+                        <button onclick="toggleAccordion('acc-gemara')" class="w-full flex items-center justify-between py-2 text-[10px] font-bold text-slate-500 border-b border-slate-900/60">
+                            <span class="flex items-center gap-1">${ICONS.gemara} גמרות (תלמוד)</span>
+                            <span id="arrow-acc-gemara" class="transition-transform">${ICONS.chevron}</span>
+                        </button>
+                        <div id="content-acc-gemara" class="space-y-1 pr-1 mt-1">
+                `;
+
+                for (const bookKey in appState.library.gemara) {
+                    const book = appState.library.gemara[bookKey];
+                    const safeId = btoa(unescape(encodeURIComponent(bookKey))).replace(/=/g, '');
+                    html += `
+                        <div class="space-y-0.5">
+                            <button onclick="toggleAccordion('acc-book-${safeId}')" class="w-full flex items-center justify-between text-xs py-1 text-slate-300 hover:text-slate-100 pr-2">
+                                <span class="truncate">📘 ${bookKey}</span>
+                                <span id="arrow-acc-book-${safeId}" class="transition-transform">${ICONS.chevron}</span>
+                            </button>
+                            <div id="content-acc-book-${safeId}" class="hidden pl-2 pr-4 space-y-0.5 border-r border-slate-900">
+                    `;
+
+                    const sortedPages = Object.keys(book.pages).sort();
+                    sortedPages.forEach(pageKey => {
+                        html += `
+                            <button onclick="openGemaraPage('${bookKey}', '${pageKey}')" class="w-full text-right py-1 text-[11px] text-slate-400 hover:text-accent-gold truncate">
+                                ▫️ דף ${pageKey}
+                            </button>
+                        `;
+                    });
+
+                    html += `</div></div>`;
+                }
+
+                html += `</div></div>`;
+            }
+
+            for (const catKey in appState.library.other) {
+                const category = appState.library.other[catKey];
+                const safeCatId = btoa(unescape(encodeURIComponent(catKey))).replace(/=/g, '');
+                
+                html += `
+                    <div class="space-y-1">
+                        <button onclick="toggleAccordion('acc-cat-${safeCatId}')" class="w-full flex items-center justify-between py-2 text-[10px] font-bold text-slate-500 border-b border-slate-900/60">
+                            <span class="flex items-center gap-1">${ICONS.file} ${catKey}</span>
+                            <span id="arrow-acc-cat-${safeCatId}" class="transition-transform">${ICONS.chevron}</span>
+                        </button>
+                        <div id="content-acc-cat-${safeCatId}" class="hidden space-y-0.5 pr-2 mt-1">
+                `;
+
+                const sortedDocs = Object.keys(category).sort();
+                sortedDocs.forEach(docKey => {
+                    html += `
+                        <button onclick="openOtherDocument('${catKey}', '${docKey}')" class="w-full text-right py-1.5 text-[11px] text-slate-300 hover:text-accent-gold truncate">
+                            📄 ${docKey}
+                        </button>
+                    `;
+                });
+
+                html += `</div></div>`;
+            }
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function toggleAccordion(id) {
+            const el = document.getElementById(`content-${id}`);
+            const arrowContainer = document.getElementById(`arrow-${id}`);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                if (arrowContainer) arrowContainer.querySelector('svg').classList.add('rotate-180');
+            } else {
+                el.classList.add('hidden');
+                if (arrowContainer) arrowContainer.querySelector('svg').classList.remove('rotate-180');
+            }
+        }
+
+        function openGemaraPage(bookTitle, pageTitle) {
+            const pageData = appState.library.gemara[bookTitle].pages[pageTitle];
+            appState.activeItem = {
+                type: 'gemara',
+                book: bookTitle,
+                title: pageTitle,
+                content: pageData.text,
+                rashi: pageData.rashi,
+                tosafot: pageData.tosafot,
+                image: pageData.image,
+                parsedMapping: pageData.parsedMapping
+            };
+            renderReaderWorkspace();
+        }
+
+        function openOtherDocument(categoryTitle, docTitle) {
+            const doc = appState.library.other[categoryTitle][docTitle];
+            appState.activeItem = {
+                type: 'other',
+                book: categoryTitle,
+                title: docTitle,
+                content: doc.content
+            };
+            renderReaderWorkspace();
+        }
+
+        function renderBookmarksList(container) {
+            if (appState.bookmarks.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-slate-600 py-12 text-xs">
+                        <p class="text-xl">🔖</p>
+                        <p class="mt-2 text-[10px]">אין סימניות שמורות.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `<div class="space-y-2">`;
+            appState.bookmarks.forEach(bm => {
+                html += `
+                    <div class="p-2.5 bg-slate-900/50 rounded-lg border border-slate-900 flex justify-between items-center text-xs">
+                        <button onclick="openBookmark('${bm.type}', '${bm.book}', '${bm.title}')" class="flex-1 text-right font-bold text-slate-300 truncate">
+                            ${bm.type === 'gemara' ? `גמרא - ${bm.book} [דף ${bm.title}]` : `${bm.book} - ${bm.title}`}
+                        </button>
+                        <button onclick="removeBookmarkDirectly('${bm.type}', '${bm.book}', '${bm.title}')" class="text-red-500 hover:text-red-400 pl-1">✕</button>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function openBookmark(type, book, title) {
+            if (type === 'gemara') {
+                openGemaraPage(book, title);
+            } else {
+                openOtherDocument(book, title);
+            }
+        }
+
+        function removeBookmarkDirectly(type, book, title) {
+            appState.bookmarks = appState.bookmarks.filter(b => !(b.type === type && b.book === book && b.title === title));
+            localStorage.setItem('tb_desktop_bookmarks_v4', JSON.stringify(appState.bookmarks));
+            renderSidebar();
+            if (appState.activeItem && appState.activeItem.type === type && appState.activeItem.book === book && appState.activeItem.title === title) {
+                renderReaderWorkspace();
+            }
+        }
+
+        function handleSearch(query) {
+            appState.searchQuery = query;
+            renderSidebar();
+        }
+
+        function renderSearchResults(container) {
+            const query = appState.searchQuery.toLowerCase();
+            let matches = [];
+
+            for (const bookKey in appState.library.gemara) {
+                const book = appState.library.gemara[bookKey];
+                for (const pageKey in book.pages) {
+                    const page = book.pages[pageKey];
+                    if (pageKey.includes(query) || page.text.toLowerCase().includes(query) || (page.rashi && page.rashi.some(r => r.toLowerCase().includes(query)))) {
+                        matches.push({ type: 'gemara', book: bookKey, title: pageKey, excerpt: getExcerpt(page.text, query) });
+                    }
+                }
+            }
+
+            for (const catKey in appState.library.other) {
+                const category = appState.library.other[catKey];
+                for (const docKey in category) {
+                    const doc = category[docKey];
+                    if (docKey.toLowerCase().includes(query) || doc.content.toLowerCase().includes(query)) {
+                        matches.push({ type: 'other', book: catKey, title: docKey, excerpt: getExcerpt(doc.content, query) });
+                    }
+                }
+            }
+
+            if (matches.length === 0) {
+                container.innerHTML = `<div class="text-center text-slate-500 py-12 text-xs">לא נמצאו תוצאות לחיפוש.</div>`;
+                return;
+            }
+
+            let html = `<div class="space-y-1.5"><div class="text-[9px] text-slate-500">נמצאו ${matches.length} תוצאות:</div>`;
+            matches.slice(0, 50).forEach(m => {
+                html += `
+                    <button onclick="openBookmark('${m.type}', '${m.book}', '${m.title}')" class="w-full p-2.5 bg-slate-900/60 hover:bg-slate-800/60 rounded-lg border border-slate-900 text-right block truncate">
+                        <div class="text-xs font-bold text-accent-gold truncate">
+                            ${m.type === 'gemara' ? `גמרא: ${m.book} [דף ${m.title}]` : `${m.book} - ${m.title}`}
+                        </div>
+                        <div class="text-[9px] text-slate-500 truncate mt-0.5" dir="rtl">${m.excerpt}</div>
+                    </button>
+                `;
+            });
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function getExcerpt(text, query) {
+            if (!text) return '';
+            const index = text.toLowerCase().indexOf(query);
+            if (index === -1) return text.substring(0, 50) + '...';
+            const start = Math.max(0, index - 20);
+            const end = Math.min(text.length, index + 30);
+            return (start > 0 ? '...' : '') + text.substring(start, end) + '...';
+        }
+
+        function renderSettingsPanel(container) {
+            container.innerHTML = `
+                <div class="space-y-4 text-xs">
+                    <div class="p-4 bg-slate-900/40 rounded-xl border border-slate-900 space-y-2">
+                        <h4 class="font-bold text-slate-300">עדכון נתוני ספרייה</h4>
+                        <p class="text-slate-500 text-[10px] leading-relaxed">באפשרותך לטעון מחדש את תיקיית "קבצים לאפליקציה" בכל עת על מנת לעדכן את התכנים.</p>
+                        <label class="block text-center bg-slate-800 hover:bg-slate-750 text-slate-300 border border-slate-700 rounded-lg py-2 cursor-pointer mt-1 font-bold">
+                            🔄 רענן/טען תיקייה מחדש
+                            <input type="file" webkitdirectory directory multiple class="hidden" onchange="importAppFolder(event)" />
+                        </label>
+                    </div>
+
+                    <div class="p-4 bg-red-950/20 rounded-xl border border-red-900/20 space-y-2 text-center">
+                        <h4 class="font-bold text-red-300">איפוס מלא</h4>
+                        <button onclick="wipeCache()" class="w-full bg-red-900/40 hover:bg-red-900/60 text-red-200 rounded-lg py-2 font-bold transition-colors">
+                            ⚠️ בצע איפוס ומחק זיכרון מטמון
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function wipeCache() {
+            if (confirm("האם למחוק לחלוטין את הנתונים השמורים? האתר ידרוש טעינת תיקייה מחדש.")) {
+                const transaction = dbInstance.transaction(['cache'], 'readwrite');
+                const store = transaction.objectStore('cache');
+                store.delete('app_data');
+                localStorage.removeItem('tb_desktop_bookmarks_v4');
+                appState.bookmarks = [];
+                location.reload();
+            }
+        }
+
+        function renderDashboard() {
+            const workspace = document.getElementById('reader-workspace');
+            
+            let categoriesHtml = '';
+            CATEGORIES_MAPPING.forEach(cat => {
+                categoriesHtml += `
+                    <button onclick="openCategoryTree('${cat.id}')" class="p-5 bg-slate-900/70 hover:bg-slate-850 border border-slate-900 hover:border-accent-gold/30 rounded-xl text-right transition-all duration-200 flex flex-col justify-between h-28 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/40">
+                        <h4 class="font-display font-bold text-slate-100 text-[13px] tracking-wide">${cat.title}</h4>
+                        <p class="text-[10px] text-slate-500 mt-2 line-clamp-2">${cat.subtitle}</p>
+                    </button>
+                `;
+            });
+
+            for (const bookKey in appState.library.gemara) {
+                categoriesHtml += `
+                    <button onclick="openCategoryTree('acc-book-${btoa(unescape(encodeURIComponent(bookKey))).replace(/=/g, '')}')" class="p-5 bg-slate-900/70 hover:bg-slate-850 border border-slate-900 hover:border-accent-gold/30 rounded-xl text-right transition-all duration-200 flex flex-col justify-between h-28 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/40">
+                        <h4 class="font-display font-bold text-accent-gold text-[13px] tracking-wide">${bookKey}</h4>
+                        <p class="text-[10px] text-slate-500 mt-2 line-clamp-2">סוגיות אבלות וחורבן לימי המצרים.</p>
+                    </button>
+                `;
+            }
+
+            workspace.innerHTML = `
+                <div class="flex-1 scrollable p-8 space-y-6">
+                    <div class="text-right">
+                        <h2 class="text-xl font-display font-bold text-accent-gold tracking-wide">קטגוריות ראשיות</h2>
+                        <p class="text-[10px] text-slate-500 mt-1">בחר קטגוריה להתחלת לימוד וקריאה</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-5xl">
+                        ${categoriesHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        function openCategoryTree(id) {
+            setSidebarTab('library');
+            const elementId = id.startsWith('acc-') ? id : `acc-cat-${btoa(unescape(encodeURIComponent(id))).replace(/=/g, '')}`;
+            const el = document.getElementById(`content-${elementId}`);
+            if (el) {
+                el.classList.remove('hidden');
+                const arrow = document.getElementById(`arrow-${elementId}`);
+                if (arrow) arrow.querySelector('svg').classList.add('rotate-180');
+                el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        function renderReaderWorkspace() {
+            const item = appState.activeItem;
+            if (!item) {
+                renderDashboard();
+                return;
+            }
+
+            const workspace = document.getElementById('reader-workspace');
+            const isBookmarked = appState.bookmarks.some(b => b.type === item.type && b.book === item.book && b.title === item.title);
+
+            let html = `
+                <!-- סרגל כלים עליון לקורא -->
+                <div class="h-14 bg-slate-950/95 border-b border-slate-900/60 px-6 flex items-center justify-between z-10 text-xs">
+                    <div class="flex items-center gap-4">
+                        <button onclick="closeReaderView()" class="text-slate-400 hover:text-slate-200">◀ סגור קורא</button>
+                        <div class="h-4 w-px bg-slate-800"></div>
+                        <div>
+                            <span class="text-slate-500 text-[10px]">${item.book}</span>
+                            <span class="text-slate-400 mx-1">/</span>
+                            <strong class="text-accent-gold text-xs">${item.type === 'gemara' ? 'דף ' + item.title : item.title}</strong>
+                        </div>
+                    </div>
+
+                    <!-- אמצעי שליטה -->
+                    <div class="flex items-center gap-4">
+                        ${item.type === 'gemara' ? `
+                            <div class="flex bg-slate-900 border border-slate-850 rounded p-0.5 text-[10px]">
+                                <button onclick="setReaderLayoutMode('text')" class="px-2.5 py-1 rounded ${appState.layoutMode === 'text' ? 'bg-slate-800 text-accent-gold' : 'text-slate-500'}" id="layout-text-btn">טקסט בלבד</button>
+                                <button onclick="setReaderLayoutMode('split')" class="px-2.5 py-1 rounded ${appState.layoutMode === 'split' ? 'bg-slate-800 text-accent-gold' : 'text-slate-500'}" id="layout-split-btn">מסך מפוצל</button>
+                                <button onclick="setReaderLayoutMode('image')" class="px-2.5 py-1 rounded ${appState.layoutMode === 'image' ? 'bg-slate-800 text-accent-gold' : 'text-slate-500'}" id="layout-image-btn">דף מקורי</button>
+                            </div>
+                        ` : ''}
+
+                        <!-- גודל גופן -->
+                        <div class="flex bg-slate-900 border border-slate-850 rounded p-0.5 items-center">
+                            <button onclick="changeFontSize(-2)" class="px-2 py-0.5 text-slate-400 hover:text-slate-200 font-bold">-A</button>
+                            <span class="px-1 text-[9px] text-slate-500 font-mono font-bold">${appState.fontSize}</span>
+                            <button onclick="changeFontSize(2)" class="px-2 py-0.5 text-slate-400 hover:text-slate-200 font-bold">+A</button>
+                        </div>
+
+                        <!-- ערכות נושא -->
+                        <div class="flex gap-1.5">
+                            <button onclick="setReaderTheme('dark')" class="w-4 h-4 rounded-full bg-slate-950 border border-slate-700 ${appState.theme === 'dark' ? 'ring-1 ring-accent-gold' : ''}"></button>
+                            <button onclick="setReaderTheme('parchment')" class="w-4 h-4 rounded-full bg-accent-parchment border border-slate-300 ${appState.theme === 'parchment' ? 'ring-1 ring-accent-gold' : ''}"></button>
+                            <button onclick="setReaderTheme('night')" class="w-4 h-4 rounded-full bg-black border border-slate-900 ${appState.theme === 'night' ? 'ring-1 ring-accent-gold' : ''}"></button>
+                        </div>
+
+                        <!-- כפתור מועדף -->
+                        <button onclick="toggleActiveItemBookmark()" class="text-sm p-1">
+                            ${isBookmarked ? ICONS.star : ICONS.starEmpty}
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            let themeClass = '';
+            if (appState.theme === 'parchment') themeClass = 'theme-parchment';
+            if (appState.theme === 'night') themeClass = 'theme-night';
+
+            html += `<div class="flex-1 flex overflow-hidden ${themeClass}">`;
+
+            if (item.type === 'gemara') {
+                if (appState.layoutMode === 'image') {
+                    html += renderImageContainer(item.image);
+                } else if (appState.layoutMode === 'split') {
+                    html += `
+                        <div class="flex-1 flex overflow-hidden">
+                            <div class="w-1/2 border-l border-slate-900/40 flex overflow-hidden bg-black/20">
+                                ${renderImageContainer(item.image)}
+                            </div>
+                            <div class="w-1/2 scrollable p-8" style="font-size: ${appState.fontSize}px" id="text-reader-pane" onscroll="trackReaderScroll(this)">
+                                ${renderTextContent(item)}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="flex-1 scrollable p-8" style="font-size: ${appState.fontSize}px" id="text-reader-pane" onscroll="trackReaderScroll(this)">
+                            <div class="max-w-3xl mx-auto">
+                                ${renderTextContent(item)}
+                            </div>
+                        </div>
+                    `;
+                }
+            } else {
+                html += `
+                    <div class="flex-1 scrollable p-8" style="font-size: ${appState.fontSize}px" id="text-reader-pane" onscroll="trackReaderScroll(this)">
+                        <div class="max-w-3xl mx-auto">
+                            ${renderTextContent(item)}
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += `</div>`;
+            workspace.innerHTML = html;
+        }
+
+        // סגירת הקורא וחזרה למסך הבית
+        function closeReaderView() {
+            appState.activeItem = null;
+            document.getElementById("scroll-progress").style.width = "0%";
+            renderDashboard();
+        }
+
+        // מעקב גלילה לפס ההתקדמות העליון
+        function trackReaderScroll(container) {
+            const winScroll = container.scrollTop;
+            const height = container.scrollHeight - container.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            document.getElementById("scroll-progress").style.width = scrolled + "%";
+        }
+
+        function renderImageContainer(src) {
+            if (!src) {
+                return `
+                    <div class="flex-1 flex flex-col items-center justify-center p-6 text-center text-slate-600 text-xs">
+                        <span>📷</span>
+                        <p class="mt-2 text-[10px]">צילום דף הגמרא המקורי לא מוטמע בתיקייה או ששמו אינו תואם.</p>
+                    </div>
+                `;
+            }
+            const imgUrl = src.startsWith('data:') ? src : encodeURI(src);
+            return `
+                <div class="flex-1 scrollable p-6 flex justify-center items-start bg-black/50">
+                    <img src="${imgUrl}" alt="דף גמרא מקורי" class="max-w-full h-auto shadow-2xl rounded border border-slate-900" />
+                </div>
+            `;
+        }
+
+        function renderTextContent(item) {
+            let html = '<div class="space-y-6 font-serif leading-relaxed text-justify">';
+            
+            if (item.type === 'gemara') {
+                const gemaraText = item.content || '';
+                const lines = gemaraText.split('\n');
+                
+                html += `<div class="space-y-4"><h3 class="text-[11px] font-bold text-slate-500 border-b border-slate-900/40 pb-1 font-sans">גמרא</h3>`;
+                
+                lines.forEach(line => {
+                    if (line.trim()) {
+                        html += `<p class="indent-4 text-[0.95em] text-slate-300 font-serif leading-relaxed">${linkDibburHamatchil(line, item.parsedMapping)}</p>`;
+                    }
+                });
+                html += `</div>`;
+
+                if (item.rashi && item.rashi.length > 0) {
+                    html += `
+                        <div class="mt-8 pt-6 border-t border-slate-900/50" id="rashi-section">
+                            <h4 class="text-[11px] font-bold text-accent-gold/80 mb-4 font-display tracking-wide">רש"י</h4>
+                            <div class="space-y-3.5 text-[0.9em] leading-relaxed pr-3 border-r border-slate-900/80">
+                    `;
+                    item.rashi.forEach((rLine, index) => {
+                        html += `<p id="rashi-line-${index}" class="text-slate-300">${formatCommentaryLine(rLine)}</p>`;
+                    });
+                    html += `</div></div>`;
+                }
+
+                if (item.tosafot && item.tosafot.length > 0) {
+                    html += `
+                        <div class="mt-8 pt-6 border-t border-slate-900/50" id="tosafot-section">
+                            <h4 class="text-[11px] font-bold text-accent-gold/80 mb-4 font-display tracking-wide">תוספות</h4>
+                            <div class="space-y-3.5 text-[0.9em] leading-relaxed pr-3 border-r border-slate-900/80">
+                    `;
+                    item.tosafot.forEach((tLine, index) => {
+                        html += `<p id="tosafot-line-${index}" class="text-slate-300">${formatCommentaryLine(tLine)}</p>`;
+                    });
+                    html += `</div></div>`;
+                }
+            } else {
+                const lines = (item.content || '').split('\n');
+                lines.forEach(line => {
+                    if (line.trim()) {
+                        html += `<p class="text-slate-300 font-serif text-[0.95em]">${line}</p>`;
+                    }
+                });
+            }
+
+            html += '</div>';
+            return html;
+        }
+
+        function formatCommentaryLine(line) {
+            return line.replace(/\*\*(.*?)\*\*/g, (match, p1) => {
+                return `<strong class="dibbur-hamatchil">${p1}</strong><span class="inline-block"></span>`;
+            });
+        }
+
+        function linkDibburHamatchil(line, parsedMapping) {
+            if (!parsedMapping) return line;
+            let processedLine = line;
+            
+            parsedMapping.rashiKeys.forEach(item => {
+                if (item.cleanKey && processedLine.includes(item.cleanKey)) {
+                    const regex = new RegExp(`(${escapeRegExp(item.cleanKey)})`, 'g');
+                    processedLine = processedLine.replace(regex, `<span class="text-accent-gold hover:underline cursor-pointer" onclick="scrollToComment('rashi', ${item.index})">$1</span>`);
+                }
+            });
+
+            parsedMapping.tosafotKeys.forEach(item => {
+                if (item.cleanKey && processedLine.includes(item.cleanKey)) {
+                    const regex = new RegExp(`(${escapeRegExp(item.cleanKey)})`, 'g');
+                    processedLine = processedLine.replace(regex, `<span class="text-accent-gold hover:underline cursor-pointer" onclick="scrollToComment('tosafot', ${item.index})">$1</span>`);
+                }
+            });
+
+            return processedLine;
+        }
+
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function scrollToComment(type, index) {
+            const element = document.getElementById(`${type}-line-${index}`);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                element.classList.add('bg-slate-900/60', 'transition-colors', 'rounded', 'px-1');
+                setTimeout(() => {
+                    element.classList.remove('bg-slate-900/60');
+                }, 2000);
+            }
+        }
+
+        function setReaderLayoutMode(mode) {
+            appState.layoutMode = mode;
+            renderReaderWorkspace();
+        }
+
+        function setReaderTheme(theme) {
+            appState.theme = theme;
+            renderReaderWorkspace();
+        }
+
+        function changeFontSize(delta) {
+            const newSize = appState.fontSize + delta;
+            if (newSize >= 12 && newSize <= 38) {
+                appState.fontSize = newSize;
+                renderReaderWorkspace();
+            }
+        }
+
+        function toggleActiveItemBookmark() {
+            const item = appState.activeItem;
+            const index = appState.bookmarks.findIndex(b => b.type === item.type && b.book === item.book && b.title === item.title);
+            
+            if (index > -1) {
+                appState.bookmarks.splice(index, 1);
+            } else {
+                appState.bookmarks.push({
+                    type: item.type,
+                    book: item.book,
+                    title: item.title
+                });
+            }
+
+            localStorage.setItem('tb_desktop_bookmarks_v4', JSON.stringify(appState.bookmarks));
+            renderReaderWorkspace();
+            if (appState.activeTab === 'bookmarks') {
+                renderSidebar();
+            }
+        }
+
+        function parseMappingText(content) {
+            const sections = {
+                gemara: '',
+                rashi: [],
+                tosafot: []
+            };
+            
+            let currentSection = 'gemara';
+            const lines = content.split('\n');
+            
+            lines.forEach(line => {
+                const trimmed = line.trim();
+                if (trimmed === '[גמרא]') {
+                    currentSection = 'gemara';
+                } else if (trimmed === '[רש"י]') {
+                    currentSection = 'rashi';
+                } else if (trimmed === '[תוספות]') {
+                    currentSection = 'tosafot';
+                } else {
+                    if (currentSection === 'gemara') {
+                        sections.gemara += line + '\n';
+                    } else if (currentSection === 'rashi') {
+                        if (trimmed) sections.rashi.push(trimmed);
+                    } else if (currentSection === 'tosafot') {
+                        if (trimmed) sections.tosafot.push(trimmed);
+                    }
+                }
+            });
+            return sections;
+        }
+
+        function extractKeysFromMapping(rashiArray, tosafotArray) {
+            const rashiKeys = [];
+            const tosafotKeys = [];
+
+            rashiArray.forEach((line, index) => {
+                const match = line.match(/\*\*(.*?)\*\*/);
+                if (match) {
+                    const cleanKey = match[1].replace(/[.:.–-]$/, '').trim();
+                    rashiKeys.push({ cleanKey, index });
+                }
+            });
+
+            tosafotArray.forEach((line, index) => {
+                const match = line.match(/\*\*(.*?)\*\*/);
+                if (match) {
+                    const cleanKey = match[1].replace(/[.:.–-]$/, '').trim();
+                    tosafotKeys.push({ cleanKey, index });
+                }
+            });
+
+            return { rashiKeys, tosafotKeys };
+        }
+
+        // שיפור אופטימיזציית מזהה הדפים
+        function extractPageSignature(str) {
+            if (!str) return null;
+            const normalized = str.replace(/״/g, '"').replace(/”/g, '"').trim();
+            const match = normalized.match(/([א-ת]{1,3})\s+ע"?[אב]/);
+            if (match) {
+                const pageNum = match[1];
+                const pageAmud = normalized.includes('א') ? 'עא' : 'עב';
+                return `${pageNum} ${pageAmud}`;
+            }
+            return null;
+        }
+
+        async function importAppFolder(event) {
+            const files = event.target.files;
+            if (files.length === 0) return;
+
+            const progressContainer = document.getElementById('import-progress-container');
+            const progressBar = document.getElementById('import-progress-bar');
+            const statusText = document.getElementById('import-status-text');
+
+            progressContainer.classList.remove('hidden');
+            progressBar.style.width = '0%';
+
+            const tempLibrary = {
+                gemara: {},
+                other: {}
+            };
+            let tempBgImage = '';
+            let tempLogoImage = '';
+
+            const totalFiles = files.length;
+            let loadedCount = 0;
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                const rawPath = file.webkitRelativePath || file.name;
+                const pathParts = rawPath.replace(/\\/g, '/').split('/');
+                
+                if (file.name.startsWith('.')) continue;
+
+                const rootIndex = pathParts[0] === 'קבצים לאפליקציה' ? 1 : 0;
+                const section = pathParts[rootIndex];
+
+                if (section === 'גמרות') {
+                    const subfolder = pathParts[rootIndex + 1];
+                    if (!subfolder) continue;
+
+                    if (!tempLibrary.gemara[subfolder]) {
+                        tempLibrary.gemara[subfolder] = { pages: {} };
+                    }
+
+                    const fileName = file.name;
+                    const pageSig = extractPageSignature(fileName);
+
+                    if (pageSig) {
+                        if (!tempLibrary.gemara[subfolder].pages[pageSig]) {
+                            tempLibrary.gemara[subfolder].pages[pageSig] = { text: '', rashi: [], tosafot: [], image: '', parsedMapping: null };
+                        }
+
+                        if (fileName.endsWith('.png') || fileName.endsWith('.PNG')) {
+                            tempLibrary.gemara[subfolder].pages[pageSig].image = await readFileAsDataURL(file);
+                        } else if (fileName.endsWith('.txt') && !fileName.includes('1.txt')) {
+                            const textContent = await readFileAsText(file);
+                            const parsed = parseMappingText(textContent);
+                            tempLibrary.gemara[subfolder].pages[pageSig].text = parsed.gemara;
+                            tempLibrary.gemara[subfolder].pages[pageSig].rashi = parsed.rashi;
+                            tempLibrary.gemara[subfolder].pages[pageSig].tosafot = parsed.tosafot;
+                            tempLibrary.gemara[subfolder].pages[pageSig].parsedMapping = extractKeysFromMapping(parsed.rashi, parsed.tosafot);
+                        }
+                    }
+                } else if (['ירושלמי', 'כללי', 'מדרש איכה רבה', 'מזמורי תהילים', 'קינות'].includes(section)) {
+                    if (!tempLibrary.other[section]) {
+                        tempLibrary.other[section] = {};
+                    }
+                    const docName = file.name.replace('.txt', '');
+                    const content = await readFileAsText(file);
+                    tempLibrary.other[section][docName] = { content: content };
+                } else if (section === 'תמונות') {
+                    if (file.name === 'רקע.PNG' || file.name === 'רקע.png') {
+                        tempBgImage = await readFileAsDataURL(file);
+                    } else if (file.name === 'אייקון.png' || file.name === 'אייקון.PNG') {
+                        tempLogoImage = await readFileAsDataURL(file);
+                    }
+                }
+
+                loadedCount++;
+                if (loadedCount % 10 === 0 || loadedCount === totalFiles) {
+                    const percent = Math.round((loadedCount / totalFiles) * 100);
+                    progressBar.style.width = `${percent}%`;
+                    statusText.innerText = `מנתח ומסנכרן דפים: ${loadedCount} מתוך ${totalFiles} (${percent}%)`;
+                    await new Promise(r => setTimeout(r, 1));
+                }
+            }
+
+            const saveData = {
+                library: tempLibrary,
+                bgImage: tempBgImage,
+                logoImage: tempLogoImage
+            };
+
+            statusText.innerText = "שומר מסמכים באופן מאובטח במחשב...";
+            await saveLibraryToCache(saveData);
+
+            appState.library = tempLibrary;
+            appState.bgImage = tempBgImage;
+            appState.logoImage = tempLogoImage;
+            appState.loaded = true;
+
+            applyCustomAssets();
+            showMainApp();
+        }
+
+        function readFileAsText(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.readAsText(file);
+            });
+        }
+
+        function readFileAsDataURL(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.readAsDataURL(file);
+            });
+        }
+    </script>
+  <div style="background-color: #333; color: #fff; text-align: center; padding: 4px; font-size: 14px; direction: rtl; clear: both; margin-top: auto;">
+    &copy;  נבנה על ידי גרפי ארט  GRAFI-ART.COM
+</div>
+     <script src="https://moshelavi.github.io/beit-amikdash/beit%20amikdash%20script/popup.js"></script>
+</body>
+</html>
